@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user profile information and settings.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique identifier for the user." },
+        "email": { "type": "string", "format": "email", "description": "The user's email address." },
+        "displayName": { "type": "string", "description": "The user's display name." },
+        "photoURL": { "type": "string", "format": "uri", "description": "URL to the user's profile picture." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the user profile was created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "When the user profile was last updated." },
+        "role": { "type": "string", "enum": ["user", "admin"], "description": "The user's role in the application." }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Expense": {
+      "title": "Expense Entry",
+      "description": "Represents a single transaction (income or expense).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique identifier for the transaction." },
+        "uid": { "type": "string", "description": "The UID of the user who owns this transaction." },
+        "amount": { "type": "number", "description": "The amount of the transaction." },
+        "type": { "type": "string", "enum": ["income", "expense"], "description": "The type of transaction." },
+        "currency": { "type": "string", "description": "The currency symbol (e.g., $, €)." },
+        "category": { "type": "string", "description": "The category of the transaction (e.g., Food, Travel)." },
+        "date": { "type": "string", "format": "date-time", "description": "The date and time of the transaction." },
+        "notes": { "type": "string", "description": "Optional notes about the transaction." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the record was created." }
+      },
+      "required": ["uid", "amount", "type", "category", "date"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "User",
+      "description": "User profile documents."
+    },
+    "/expenses/{expenseId}": {
+      "schema": "Expense",
+      "description": "Collection of all expenses."
+    }
+  }
+}
